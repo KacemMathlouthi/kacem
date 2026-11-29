@@ -36,12 +36,12 @@ report generation pipeline.
 
 - **[Animus](https://tryanimus.app/)**: a platform that turns any topic into
   narrated, research-grounded Manim explainer videos.
-- **[Daylily](https://daylily.ink)**: an open-source desktop journal for one
-  page a day, written in your own words
-  ([source](https://github.com/KacemMathlouthi/Daylily)).
 - **[Metis](https://www.getmetis.tech/)**: an AI platform for
   GitHub pull requests, with a cloud coding agent for autonomous code review,
   issue resolution, and PR summaries.
+- **[Daylily](https://daylily.ink)**: an open-source desktop journal for one
+  page a day, written in your own words
+  ([source](https://github.com/KacemMathlouthi/Daylily)).
 
 ## Research
 
