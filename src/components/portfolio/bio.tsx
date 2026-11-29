@@ -38,12 +38,12 @@ export function Bio() {
         Outside of work, I build things I wish existed. Right now I&apos;m
         building <Brand {...brands.animus}>Animus</Brand>, a platform that turns
         any topic into narrated, research-grounded{" "}
-        <Highlight>Manim explainer videos</Highlight>, and{" "}
+        <Highlight>Manim explainer videos</Highlight>. Before that I built{" "}
+        <Brand {...brands.metis}>Metis</Brand>, an AI platform for GitHub pull
+        requests with a <Highlight>cloud coding agent</Highlight> for autonomous
+        code review, issue resolution, and PR summaries. I&apos;m also building{" "}
         <Brand {...brands.daylily}>Daylily</Brand>, an open-source journal for{" "}
-        <Highlight>one page a day</Highlight>, written in your own words. Before
-        that I built <Brand {...brands.metis}>Metis</Brand>, an AI platform for
-        GitHub pull requests with a <Highlight>cloud coding agent</Highlight>{" "}
-        for autonomous code review, issue resolution, and PR summaries.
+        <Highlight>one page a day</Highlight>, written in your own words.
       </p>
 
       <p>
