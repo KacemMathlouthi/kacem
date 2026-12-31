@@ -1,14 +1,10 @@
-\DocumentMetadata{
-    lang=en-US,
-    testphase=phase-I
-}
-\documentclass[9pt, letterpaper]{extarticle}
+\documentclass[9pt, a4paper]{extarticle}
 
 % Packages:
 \usepackage[
     ignoreheadfoot,
     top=0.6cm,
-    bottom=0.6cm,
+    bottom=0.67cm, % offsets the last line's descenders, so both margins look equal
     left=0.7cm,
     right=0.7cm,
     footskip=0cm, % reduced foot separation
@@ -20,7 +16,6 @@
 \usepackage[dvipsnames]{xcolor} % for coloring text
 \definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
 \usepackage{enumitem} % for customizing lists
-\usepackage{fontawesome5} % for using icons
 \usepackage[
     pdftitle={Kacem Mathlouthi's CV},
     pdfauthor={Kacem Mathlouthi},
@@ -28,12 +23,12 @@
     colorlinks=true,
     urlcolor=primaryColor
 ]{hyperref} % for links, metadata and bookmarks
+\usepackage{graphicx} % for the contact icons
 \usepackage{calc} % for calculating lengths
 \usepackage{bookmark} % for bookmarks
 \usepackage{changepage} % for one column entries (adjustwidth environment)
 \usepackage{needspace} % for avoiding page brake right after the section title
 \usepackage{iftex} % check if engine is pdflatex, xetex or luatex
-\usepackage{accsupp} % for hiding decorative glyphs from text extraction
 
 
 % Ensure that generate pdf is machine readable/ATS parsable:
@@ -54,14 +49,15 @@
 \setlength{\columnsep}{0cm} % set column seperation
 
 % Vertical rhythm: space above section titles, and between entries in a section.
-\newcommand{\sectiongap}{0.12 cm}
-\newcommand{\entrygap}{\vspace{0.14 cm}}
+% Section gaps stretch to fill the page, so the top and bottom margins match.
+\newcommand{\sectiongap}{0.12 cm plus 1fill}
+\newcommand{\entrygap}{\vspace{0.2 cm}}
 
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{2pt}\titlerule]
+\titleformat{\section}{\needspace{3\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{2pt}\titlerule]
 
 \titlespacing{\section}{
     % left space:
-    -1pt
+    0pt
 }{
     % top space:
     \sectiongap
@@ -70,7 +66,7 @@
     0.10 cm
 } % section title spacing
 
-\renewcommand\labelitemi{$\circ$} % custom bullet points
+\renewcommand\labelitemi{\textbullet} % the bullet parsers recognize
 \newenvironment{highlights}{
     \begin{itemize}[
         topsep=0.10 cm,
@@ -79,6 +75,7 @@
         itemsep=0pt,
         leftmargin=0.4 cm + 10pt
     ]
+    \widespaces
 }{
     \end{itemize}
 } % new environment for highlights
@@ -112,38 +109,44 @@
     \par\kern\topsep
 } % new environment for the header
 
-% Shown on the page but left out of the text layer, so ATS parsers skip it.
-\newcommand{\artifact}[1]{\BeginAccSupp{method=plain,ActualText={}}#1\EndAccSupp{}}
+% A contact link. Icons are outlines from icons.pdf (one per page), not font glyphs:
+% glyphs leak into the text parsers extract. Usage: \contact{url}{icon page}{text}
+\newcommand{\contact}[3]{\mbox{\href{#1}{\color{black}\raisebox{-0.12ex}{\includegraphics[page=#2,scale=0.7]{icons}}\hspace*{0.1cm}#3}}}
 
-\newcommand{\lastupdated}{October 2026}
+% Let spaces stretch but not shrink: parsers miss narrow ones.
+\newcommand{\widespaces}{\spaceskip=3.15pt plus 3pt\relax}
 
-% A contact link: decorative icon, then the visible text. Usage: \contact{url}{icon}{text}
-\newcommand{\contact}[3]{\mbox{\href{#1}{\color{black}\artifact{{\footnotesize#2}}\hspace*{0.1cm}#3}}}
+% The one key phrase of a bullet, in bold. The spaces around it are slightly wide:
+% at a font switch, some parsers join words that sit closer than a character apart.
+% Use \keystart when the phrase opens the bullet.
+\newcommand{\keygap}{\hskip 4.6pt plus 1pt\relax}
+\newcommand{\key}[1]{\unskip\keygap\textbf{#1}\keygap\ignorespaces}
+\newcommand{\keystart}[1]{\textbf{#1}\keygap\ignorespaces}
 
-\newsavebox\namebox
-\newsavebox\updatedbox
+% An entry's two header rows. Title, organization and dates are separate text
+% items, so parsers can tell them apart. Usage: \entry{title}{dates}{org}{stack}{location}
+\newcommand{\entry}[5]{%
+    \textbf{#1}\hfill\textit{#2}\par
+    \textit{#3}\hspace{0.8em}{\footnotesize\widespaces\textbar\ #4}\hfill\textit{#5}%
+}
 
 
 \begin{document}
     \begin{header}
-        % Name centered on the page, with the update date on the same row at the
-        % right edge, vertically centered on the name.
-        \sbox\namebox{\textbf{\fontsize{22 pt}{22 pt}\selectfont Kacem Mathlouthi}}%
-        \sbox\updatedbox{\small\color{gray}\textit{Last updated in \lastupdated}}%
-        \makebox[\linewidth]{\hfill\usebox\namebox\hfill}%
-        \llap{\raisebox{\dimexpr(\ht\namebox-\ht\updatedbox)/2\relax}{\artifact{\usebox\updatedbox}}}
-
+        \textbf{\fontsize{22 pt}{22 pt}\selectfont Kacem Mathlouthi}
 
         \fontsize{7.6 pt}{9 pt}\selectfont
-        \contact{mailto:kacem.mathlouthi@insat.ucar.tn}{\faEnvelope[regular]}{kacem.mathlouthi@insat.ucar.tn}\hspace{0.25 cm}%
-        \contact{tel:+216-52-387-938}{\faPhone*}{+216 52 387 938}\hspace{0.25 cm}%
-        \contact{https://www.linkedin.com/in/kacem-mathlouthi/}{\faLinkedinIn}{linkedin.com/in/kacem-mathlouthi}\hspace{0.25 cm}%
-        \contact{https://github.com/KacemMathlouthi}{\faGithub}{github.com/KacemMathlouthi}\hspace{0.25 cm}%
-        \contact{https://kacemmathlouthi.dev}{\faGlobe}{kacemmathlouthi.dev}
+        \contact{mailto:kacem.mathlouthi@insat.ucar.tn}{1}{kacem.mathlouthi@insat.ucar.tn}\hspace{0.25 cm}%
+        \contact{tel:+216-52-387-938}{2}{+216-52-387-938}\hspace{0.25 cm}%
+        \contact{https://www.linkedin.com/in/kacem-mathlouthi/}{3}{linkedin.com/in/kacem-mathlouthi}\hspace{0.25 cm}%
+        \contact{https://github.com/KacemMathlouthi}{4}{github.com/KacemMathlouthi}\hspace{0.25 cm}%
+        \contact{https://kacemmathlouthi.dev}{5}{kacemmathlouthi.dev}
+
+        \ifdefined\localbuild\input{local/header}\fi
     \end{header}
 
-    \input{sections/education}
     \input{sections/experience}
+    \input{sections/education}
     \input{sections/publications}
     \input{sections/projects}
     \input{sections/achievements}

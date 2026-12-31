@@ -25,6 +25,7 @@ dist-ssr
 
 # Scratch
 resume-bullets.md
+resume/local/
 
 # Playwright MCP (snapshots + screenshots)
 .playwright-mcp/
