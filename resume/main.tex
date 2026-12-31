@@ -116,8 +116,12 @@
 % Let spaces stretch but not shrink: parsers miss narrow ones.
 \newcommand{\widespaces}{\spaceskip=3.15pt plus 3pt\relax}
 
-% In bullets, bold only a leading label that ends in a colon: a font switch inside a
-% sentence makes some parsers join the words around it.
+% The one key phrase of a bullet, in bold. The spaces around it are slightly wide:
+% at a font switch, some parsers join words that sit closer than a character apart.
+% Use \keystart when the phrase opens the bullet.
+\newcommand{\keygap}{\hskip 4.6pt plus 1pt\relax}
+\newcommand{\key}[1]{\unskip\keygap\textbf{#1}\keygap\ignorespaces}
+\newcommand{\keystart}[1]{\textbf{#1}\keygap\ignorespaces}
 
 % An entry's two header rows. Title, organization and dates are separate text
 % items, so parsers can tell them apart. Usage: \entry{title}{dates}{org}{stack}{location}
