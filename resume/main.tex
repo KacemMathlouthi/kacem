@@ -116,7 +116,8 @@
 % Let spaces stretch but not shrink: parsers miss narrow ones.
 \newcommand{\widespaces}{\spaceskip=3.15pt plus 3pt\relax}
 
-% Keep bold out of sentences: a font switch makes some parsers join the words around it.
+% In bullets, bold only a leading label that ends in a colon: a font switch inside a
+% sentence makes some parsers join the words around it.
 
 % An entry's two header rows. Title, organization and dates are separate text
 % items, so parsers can tell them apart. Usage: \entry{title}{dates}{org}{stack}{location}
